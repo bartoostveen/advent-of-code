@@ -39,6 +39,7 @@ data class Puzzle(
         values.forEachIndexed { i, value ->
             println("Part ${i + 1}: ${value ?: "Unimplemented"}")
         }
+        values.lastOrNull { it != null }?.toString()?.copyToClipboard()
     }
 }
 
