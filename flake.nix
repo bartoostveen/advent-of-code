@@ -2,7 +2,7 @@
   description = "Bart Oostveen's advent of code solutions in Kotlin";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
 
     treefmt-nix = {
