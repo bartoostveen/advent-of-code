@@ -14,11 +14,7 @@ data class SetTuple<T>(
         return false
     }
 
-    override fun hashCode(): Int {
-        val ah = first?.hashCode() ?: 0
-        val bh = second?.hashCode() ?: 0
-        return ah xor bh
-    }
+    override fun hashCode() = first.hashCode() xor second.hashCode()
 
 }
 

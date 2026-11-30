@@ -17,8 +17,8 @@ fun String.splitByWhitespace() = split("\\s+".toRegex())
 fun String.startsWithFromIndex(i: Int, other: String): Boolean {
     if (length < other.length + i) return false
 
-    for (j in 0..<other.length) {
-        if (this[i + j] != other[j]) return false
+    for ((j, element) in other.withIndex()) {
+        if (this[i + j] != element) return false
     }
 
     return true
