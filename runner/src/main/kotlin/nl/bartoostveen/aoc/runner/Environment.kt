@@ -31,7 +31,10 @@ object Environment {
             runCatching {
                 env[name]?.let { mapper(it) } ?: default()
             }.getOrElse { th ->
-                throw RuntimeException("Property $name in Configuration had an error mapping its value", th)
+                throw RuntimeException(
+                    "Property $name in Configuration had an error mapping its value",
+                    th
+                )
             }
         }
     }
@@ -49,7 +52,15 @@ object Environment {
     }
 
     val AOC_TOKEN by variable()
-    val AOC_INPUT_CACHE by variable(required, { File(it).also(File::mkdirs) })
+    val AOC_INPUT_CACHE by variable(
+        default = {
+            File(System.getProperty("user.home"))
+                .resolve(".cache")
+                .resolve("aoc")
+                .also(File::mkdirs)
+        },
+        mapper = { File(it).also(File::mkdirs) }
+    )
     val AOC_WARMUPS by variable({ 0 }, int)
     val AOC_RUN_MODE by variable({ RunMode.BOTH }, enum())
 }

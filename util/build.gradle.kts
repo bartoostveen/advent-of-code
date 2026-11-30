@@ -3,6 +3,5 @@ plugins {
 }
 
 kotlin {
-    jvmToolchain(25)
-    compilerOptions.freeCompilerArgs.addAll("-Xcontext-parameters", "-Xnested-type-aliases")
+    jvmToolchain(libs.versions.jvm.get().toInt())
 }

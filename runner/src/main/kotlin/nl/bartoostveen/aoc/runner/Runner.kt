@@ -8,6 +8,8 @@ import io.ktor.client.plugins.logging.Logging
 import io.ktor.client.request.cookie
 import io.ktor.client.request.get
 import io.ktor.client.statement.bodyAsText
+import io.ktor.http.HttpStatusCode
+import io.ktor.http.isSuccess
 import io.ktor.http.userAgent
 import nl.bartoostveen.aoc.days.*
 import nl.bartoostveen.aoc.util.Puzzle
@@ -119,8 +121,14 @@ val httpClient = HttpClient(CIO) {
     defaultRequest {
         url("https://adventofcode.com")
         cookie("session", Environment.AOC_TOKEN)
-        userAgent("AoC runner Bart Oostveen (github:25huizengek1)")
+        userAgent("AoC runner Bart Oostveen (github:bartoostveen)")
     }
 }
 
-suspend fun fetchInputs(year: Int, day: Int) = httpClient.get("/$year/day/$day/input").bodyAsText()
+suspend fun fetchInputs(year: Int, day: Int) = httpClient.get("/$year/day/$day/input").let {
+    val body = it.bodyAsText()
+    if (!it.status.isSuccess()) {
+        error("Could not fetch inputs, body: $body")
+    }
+    body
+}

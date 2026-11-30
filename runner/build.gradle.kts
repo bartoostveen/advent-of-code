@@ -15,8 +15,7 @@ dependencies {
 }
 
 kotlin {
-    jvmToolchain(25)
-    compilerOptions.freeCompilerArgs.add("-Xcontext-parameters")
+    jvmToolchain(libs.versions.jvm.get().toInt())
 }
 
 application {
