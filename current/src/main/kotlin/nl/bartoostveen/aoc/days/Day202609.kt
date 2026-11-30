@@ -2,7 +2,7 @@ package nl.bartoostveen.aoc.days
 
 import nl.bartoostveen.aoc.util.*
 
-val day2026xx = puzzle {
+val day202609 = puzzle {
     for (line in lines) {
         println(line)
     }

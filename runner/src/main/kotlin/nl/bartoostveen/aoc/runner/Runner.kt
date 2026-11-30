@@ -38,7 +38,18 @@ val solutions: Map<Int, Map<Int, Puzzle.() -> Unit>> = mapOf(
         12 to day202512
     ),
     2026 to mapOf(
-        1 to day202601
+        1 to day202601,
+        2 to day202602,
+        3 to day202603,
+        4 to day202604,
+        5 to day202605,
+        6 to day202606,
+        7 to day202607,
+        8 to day202608,
+        9 to day202609,
+        10 to day202610,
+        11 to day202611,
+        12 to day202612
     )
 )
 
