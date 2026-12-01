@@ -2,6 +2,8 @@
 
 package nl.bartoostveen.aoc.util
 
+import kotlin.math.sqrt
+
 private fun <T> Grid<T>.assertValidSize() =
     require(elements.size == width * height) { "Invalid grid! Expected: ${elements.size}, actual: width ($width) * height ($height) = ${width * height}" }
 
@@ -85,5 +87,12 @@ fun <T> List<String>.toGrid(map: (Char) -> T): Grid<T> = ImmutableGrid(
 )
 
 fun <T> List<List<T>>.toGrid() = flatten().toGrid(first().size, size)
-fun <T> List<T>.toGrid(width: Int, height: Int) = ImmutableGrid(this, width, height)
+fun <T> List<T>.toGrid(
+    width: Int = sqrt(size.toDouble()).toInt(),
+    height: Int = width
+) = ImmutableGrid(
+    elements = this,
+    width = width,
+    height = height
+)
 fun List<String>.toGrid() = toGrid { it }
