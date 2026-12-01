@@ -96,3 +96,17 @@ fun <T> List<T>.toGrid(
     height = height
 )
 fun List<String>.toGrid() = toGrid { it }
+
+
+@JvmName("debugGrid")
+fun <T> Grid<T>.debug(
+    perRow: String = "\n",
+    perCol: String = "",
+    display: (T) -> String = { it.toString() }
+) = rows.joinToString(perRow) { row -> row.joinToString(perCol) { display(it) } }
+
+@JvmName("debugBooleanGrid")
+fun Grid<Boolean>.debug(
+    on: String = "#",
+    off: String = ".",
+) = debug { if (it) on else off }
