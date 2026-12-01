@@ -10,6 +10,10 @@ data class Puzzle(
         raw.lines().filter { it.isNotBlank() }.map { it.trim() }
     }
 
+    val numbers by lazy {
+        lines.map { it.toLong() }
+    }
+
     private val values = mutableListOf<Any?>()
 
     private fun <T : Any> part() = object : ReadWriteProperty<Puzzle, T?> {

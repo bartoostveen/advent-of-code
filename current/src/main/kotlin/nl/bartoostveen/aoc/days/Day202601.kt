@@ -3,15 +3,7 @@ package nl.bartoostveen.aoc.days
 import nl.bartoostveen.aoc.util.*
 
 val day202601 = puzzle {
-    fun solve(partOne: Boolean) = lines
-        .groupingBy { it }
-        .eachCount()
-        .entries
-        .sortedBy { it.value }
-        .let { if (partOne) it.takeLast(3) else it.take(3) }
-        .map { it.key.toLong() }
-        .product()
-
-    partOne = solve(true)
-    partTwo = solve(false)
+    val sorted = numbers.grouping().eachCount().entries.sortedBy { it.value }.map { it.key }
+    partOne = sorted.takeLast(3).product()
+    partTwo = sorted.take(3).product()
 }
