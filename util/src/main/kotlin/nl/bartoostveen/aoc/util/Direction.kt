@@ -24,6 +24,7 @@ value class Direction private constructor(val vec: Vec2i) {
 
         val horizontal = listOf(LEFT, RIGHT)
         val vertical = listOf(UP, DOWN)
+        val sides = listOf(LEFT, RIGHT, UP, DOWN)
         val diagonal = listOf(TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT)
         val all = buildList {
             addAll(horizontal)

@@ -19,18 +19,32 @@ data class Vec2i(val x: Int, val y: Int) {
     operator fun div(other: Vec2i) = Vec2i(x / other.x, y / other.y)
     infix fun distanceTo(other: Vec2i) = sqrt(
         (other.x - x).toDouble().pow(2) +
-                (other.y - y).toDouble().pow(2)
+            (other.y - y).toDouble().pow(2)
     )
 
     val length get() = distanceTo(unit)
     fun square(sideLength: Int) = this rect (this + Vec2i(sideLength, sideLength))
+
+    val adjacent get() = Direction.all.map { this + it }
+    val adjacentSides get() = Direction.sides.map { this + it }
+    fun adjacent(width: Int, height: Int) = adjacent.withinBounds(width, height)
+    fun adjacentSides(width: Int, height: Int) = adjacentSides.withinBounds(width, height)
 }
+
+fun List<Vec2i>.withinBounds(width: Int, height: Int) =
+    filter { [x, y] -> x in 0..<width && y in 0..<height }
+
+context(grid: Grid<T>)
+fun <T> Vec2i.adjacent() = adjacent(grid.width, grid.height)
+
+context(grid: Grid<T>)
+fun <T> Vec2i.adjacentSides() = adjacentSides(grid.width, grid.height)
 
 infix fun Int.point(other: Int) = Vec2i(this, other)
 fun Pair<Int, Int>.toPoint() = first point second
 val List<Int>.two: Vec2i
     get() {
-        val (x, y) = take(2)
+        val [x, y] = take(2)
         return Vec2i(x, y)
     }
 
@@ -100,7 +114,7 @@ infix fun Vec2i.rect(other: Vec2i) = Rect(
 
 val List<Vec2i>.rect: Rect
     get() {
-        val (a, b) = take(2)
+        val [a, b] = take(2)
         return a rect b
     }
 
@@ -125,14 +139,14 @@ data class Vec3i(val x: Int, val y: Int, val z: Int) {
     operator fun div(other: Vec3i) = Vec3i(x / other.x, y / other.y, z / other.z)
     infix fun distanceTo(other: Vec3i) = sqrt(
         (other.x - x).toDouble().let { it * it } +
-                (other.y - y).toDouble().let { it * it } +
-                (other.z - z).toDouble().let { it * it }
+            (other.y - y).toDouble().let { it * it } +
+            (other.z - z).toDouble().let { it * it }
     )
 
     infix fun euclidTo(other: Vec3i) =
         (x - other.x).toLong().let { it * it } +
-                (y - other.y).toLong().let { it * it } +
-                (z - other.z).toLong().let { it * it }
+            (y - other.y).toLong().let { it * it } +
+            (z - other.z).toLong().let { it * it }
 
     val length get() = distanceTo(unit)
 }
@@ -141,7 +155,7 @@ infix fun Vec2i.point(other: Int) = Vec3i(this, other)
 fun Triple<Int, Int, Int>.toVector() = first point second point third
 val List<Int>.three: Vec3i
     get() {
-        val (x, y, z) = take(3)
+        val [x, y, z] = take(3)
         return Vec3i(x, y, z)
     }
 
@@ -149,8 +163,8 @@ val List<Int>.three: Vec3i
 data class Cube internal constructor(val lowerBound: Vec3i, val upperBound: Vec3i) {
     val volume
         get() = (upperBound.x - lowerBound.x) *
-                (upperBound.y - lowerBound.y) *
-                (upperBound.z - lowerBound.z)
+            (upperBound.y - lowerBound.y) *
+            (upperBound.z - lowerBound.z)
 }
 
 infix fun Vec3i.cube(other: Vec3i) = Cube(

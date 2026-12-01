@@ -4,4 +4,9 @@ plugins {
 
 kotlin {
     jvmToolchain(libs.versions.jvm.get().toInt())
+    compilerOptions {
+        freeCompilerArgs.addAll(
+            "-XXLanguage:+NameBasedDestructuring"
+        )
+    }
 }
