@@ -23,6 +23,7 @@ data class Vec2i(val x: Int, val y: Int) {
     )
 
     val length get() = distanceTo(unit)
+    val normal get() = Vec2i(-y, x)
     fun square(sideLength: Int) = this rect (this + Vec2i(sideLength, sideLength))
 
     val adjacent get() = Direction.all.map { this + it }

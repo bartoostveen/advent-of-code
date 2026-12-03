@@ -97,6 +97,27 @@ fun <T> List<T>.toGrid(
 )
 fun List<String>.toGrid() = toGrid { it }
 
+fun Grid<Boolean>.countCornerSquares(allowRotation: Boolean = false): Long {
+    val nodes = points.filter { this[it] }
+    var squares = 0L
+
+    nodes.forEach { p1 ->
+        nodes.forEach { p2 ->
+            if (p1 == p2) return@forEach
+            val d = p2 - p1
+
+            if (!allowRotation && (d.x <= 0 || d.y != 0)) return@forEach
+
+            val p3 = p1 + d.normal
+            val p4 = p2 + d.normal
+            if (p3 in this && p4 in this && this[p3] && this[p4]) {
+                squares++
+            }
+        }
+    }
+
+    return if (allowRotation) squares / 4 else squares
+}
 
 @JvmName("debugGrid")
 fun <T> Grid<T>.debug(
