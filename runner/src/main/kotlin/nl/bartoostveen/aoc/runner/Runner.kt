@@ -96,12 +96,6 @@ suspend fun main(args: Array<String>) {
         }
     }
 
-    if (Environment.AOC_RUN_MODE != Environment.RunMode.TEST) Puzzle(inputs).apply {
-        printMicros("Solution") {
-            solution()
-        }
-    }.print()
-
     if (Environment.AOC_RUN_MODE != Environment.RunMode.REGULAR) Environment.AOC_INPUT_CACHE
         .resolve("$fileName.test.txt")
         .takeIf { it.exists() }
@@ -120,6 +114,12 @@ suspend fun main(args: Array<String>) {
                 }
             }.print()
         }
+
+    if (Environment.AOC_RUN_MODE != Environment.RunMode.TEST) Puzzle(inputs).apply {
+        printMicros("Solution") {
+            solution()
+        }
+    }.print()
 }
 
 val httpClient = HttpClient(CIO) {
