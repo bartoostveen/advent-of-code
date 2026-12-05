@@ -3,18 +3,34 @@ package nl.bartoostveen.aoc.days
 import nl.bartoostveen.aoc.util.*
 
 val day202605 = puzzle {
-//    var count = 0
-//
-//    for (line in lines) {
-//        println(line)
-//    }
+    val buttons = raw.trim().split(" ").map { it.drop(1).dropLast(1) }
 
-//    lines.map {  }
+    val numbers = hashSetOf<Int>()
+    fun Int.handleButton(button: String): Int = when {
+        button.startsWith("/") -> this / (button.drop(1).toIntOrNull() ?: 0)
+        button.startsWith("*") -> this * (button.drop(1).toIntOrNull() ?: 0)
+        button == "oct" -> toString(8).toIntOrNull() ?: 0
+        button == "bksp" -> toString().dropLast(1).toIntOrNull() ?: 0
+        button.contains("->") -> {
+            val (a, b) = button.split("->")
+            toString().replace(a, b).toIntOrNull() ?: 0
+        }
 
-//    fun solve(partOne: Boolean) {
-//
-//    }
+        else -> "${toString()}${button}".toIntOrNull() ?: 0
+    }.coerceAtMost(9999)
 
-    partOne = null
-    partTwo = null
+    for (b1 in buttons) {
+        for (b2 in buttons) {
+            for (b3 in buttons) {
+                var result = 0.handleButton(b1)
+                result = result.handleButton(b2)
+                result = result.handleButton(b3)
+                numbers.add(result)
+            }
+        }
+    }
+
+    partOne = numbers.sum()
+    partTwo =
+        floodFill(0) { current -> buttons.map { current.handleButton(it) } }.sumOf { it.toLong() }
 }
