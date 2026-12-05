@@ -22,10 +22,7 @@ val day202605 = puzzle {
     for (b1 in buttons) {
         for (b2 in buttons) {
             for (b3 in buttons) {
-                var result = 0.handleButton(b1)
-                result = result.handleButton(b2)
-                result = result.handleButton(b3)
-                numbers.add(result)
+                numbers.add(0.handleButton(b1).handleButton(b2).handleButton(b3))
             }
         }
     }
