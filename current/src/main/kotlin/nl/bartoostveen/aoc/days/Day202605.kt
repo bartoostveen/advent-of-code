@@ -16,7 +16,7 @@ val day202605 = puzzle {
         }
 
         else -> "${toString()}${button}".toIntOrNull() ?: 0
-    }.coerceAtMost(9999)
+    }.let { if (it > 9999) this else it }
 
     val numbers = hashSetOf<Int>()
     for (b1 in buttons) {
