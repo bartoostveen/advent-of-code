@@ -5,7 +5,6 @@ import nl.bartoostveen.aoc.util.*
 val day202605 = puzzle {
     val buttons = raw.trim().split(" ").map { it.drop(1).dropLast(1) }
 
-    val numbers = hashSetOf<Int>()
     fun Int.handleButton(button: String): Int = when {
         button.startsWith("/") -> this / (button.drop(1).toIntOrNull() ?: 0)
         button.startsWith("*") -> this * (button.drop(1).toIntOrNull() ?: 0)
@@ -19,6 +18,7 @@ val day202605 = puzzle {
         else -> "${toString()}${button}".toIntOrNull() ?: 0
     }.coerceAtMost(9999)
 
+    val numbers = hashSetOf<Int>()
     for (b1 in buttons) {
         for (b2 in buttons) {
             for (b3 in buttons) {
