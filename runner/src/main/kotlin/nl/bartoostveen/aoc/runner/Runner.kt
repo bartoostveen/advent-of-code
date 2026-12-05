@@ -91,8 +91,13 @@ suspend fun main(args: Array<String>) {
 
     if (Environment.AOC_WARMUPS != 0) {
         println("Warming JVM up with ${Environment.AOC_WARMUPS} warmups")
-        repeat(Environment.AOC_WARMUPS) {
-            Puzzle(inputs).apply(solution)
+        printMicros(
+            name = "Warmup (avg.)",
+            transform = { it / Environment.AOC_WARMUPS }
+        ) {
+            repeat(Environment.AOC_WARMUPS) {
+                Puzzle(inputs).apply(solution)
+            }
         }
     }
 

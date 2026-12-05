@@ -6,7 +6,8 @@ fun <T> Result<T>.printException() = also { it.exceptionOrNull()?.printStackTrac
 
 inline fun <T> printMicros(
     name: String? = null,
+    transform: (Long) -> Long = { it },
     crossinline block: () -> T
 ) = measureTimedValue(block)
-    .also { println("${name?.plus(" ") ?: ""}took ${it.duration.inWholeMicroseconds}μs") }
+    .also { println("${name?.plus(" ") ?: ""}took ${transform(it.duration.inWholeMicroseconds)}μs") }
     .value
