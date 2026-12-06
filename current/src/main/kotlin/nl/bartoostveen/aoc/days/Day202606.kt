@@ -1,11 +1,6 @@
 package nl.bartoostveen.aoc.days
 
-import nl.bartoostveen.aoc.util.Graph
-import nl.bartoostveen.aoc.util.Vec2i
-import nl.bartoostveen.aoc.util.drain
-import nl.bartoostveen.aoc.util.puzzle
-import nl.bartoostveen.aoc.util.queueOf
-import nl.bartoostveen.aoc.util.solve2x2
+import nl.bartoostveen.aoc.util.*
 import kotlin.math.sqrt
 
 val day202606 = puzzle {
@@ -66,9 +61,9 @@ val day202606 = puzzle {
     val g3 = lightCoords[3]!!
 
     // given coordinates
-    val w1 = 47L to 30L
-    val w2 = 29L to 59L
-    val w3 = 56L to 35L
+    val w1 = 47 point 30
+    val w2 = 29 point 59
+    val w3 = 56 point 35
 
     // target to solve world coordinates for
     val (x, y) = lightCoords[2026]!!
@@ -90,8 +85,11 @@ val day202606 = puzzle {
         return Triple(a, b, wA - (a * g1.x + b * g1.y))
     }
 
-    val (a, b, tx) = solveAffineAxis(w1.first, w2.first, w3.first) // solve x coords
-    val (c, d, ty) = solveAffineAxis(w1.second, w2.second, w3.second) // solve y coords
+    fun solveAffineAxis(a: Int, b: Int, c: Int) =
+        solveAffineAxis(a.toLong(), b.toLong(), c.toLong())
+
+    val (a, b, tx) = solveAffineAxis(w1.x, w2.x, w3.x) // solve x coords
+    val (c, d, ty) = solveAffineAxis(w1.y, w2.y, w3.y) // solve y coords
 
     // apply calculated transformation formula to target
     val finalX = a * x + b * y + tx
