@@ -41,6 +41,20 @@ inline fun <T> bfsDistance(
     return BFSDistanceResult(BFSResult(null, seen), -1)
 }
 
+fun <T> Graph<T>.bfsDistance(start: T, end: T): BFSDistanceResult<T> =
+    bfsDistance(start, { it == end }, { this[it] ?: emptyList() })
+
+// https://en.wikipedia.org/wiki/Cramer%27s_rule#Explicit_formulas_for_small_systems
+fun solve2x2(a: Long, b: Long, e: Long, c: Long, d: Long, f: Long): Pair<Long, Long>? {
+    val det = a * d - b * c
+    if (det == 0L) return null
+
+    val detX = e * d - b * f
+    val detY = a * f - e * c
+
+    return Pair(detX / det, detY / det)
+}
+
 fun <T> Grid<T>.bfs(start: Vec2i, end: Vec2i, diagonals: Boolean = false) =
     bfs(start, { it == end }, diagonals)
 
