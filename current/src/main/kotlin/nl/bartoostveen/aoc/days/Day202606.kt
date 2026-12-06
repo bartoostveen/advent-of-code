@@ -19,12 +19,15 @@ val day202606 = puzzle {
     // traverse graph to obtain distances
     fun distancesFrom(start: Int): Map<Int, Int> {
         val dist = mutableMapOf(start to 0)
-        var queue = queueOf(start)
+        val queue = ArrayDeque<Int>().apply { add(start) }
 
-        queue.drain { next ->
-            graph[next]?.forEach { next ->
+        while (queue.isNotEmpty()) {
+            val curr = queue.removeFirst()
+            val d = dist.getValue(curr)
+
+            for (next in graph[curr].orEmpty()) {
                 if (next !in dist) {
-                    dist[next] = dist.getValue(next) + 1
+                    dist[next] = d + 1
                     queue.add(next)
                 }
             }
