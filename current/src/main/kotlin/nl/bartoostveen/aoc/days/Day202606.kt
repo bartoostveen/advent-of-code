@@ -2,7 +2,9 @@ package nl.bartoostveen.aoc.days
 
 import nl.bartoostveen.aoc.util.Graph
 import nl.bartoostveen.aoc.util.Vec2i
+import nl.bartoostveen.aoc.util.drain
 import nl.bartoostveen.aoc.util.puzzle
+import nl.bartoostveen.aoc.util.queueOf
 import nl.bartoostveen.aoc.util.solve2x2
 import kotlin.math.sqrt
 
@@ -20,18 +22,14 @@ val day202606 = puzzle {
     val graph: Graph<Int> = map.mapValues { (_, v) -> v.toList() }
 
     // traverse graph to obtain distances
-    // todo: use bfs helpers for this
     fun distancesFrom(start: Int): Map<Int, Int> {
         val dist = mutableMapOf(start to 0)
-        val queue = ArrayDeque<Int>().apply { add(start) }
+        var queue = queueOf(start)
 
-        while (queue.isNotEmpty()) {
-            val curr = queue.removeFirst()
-            val d = dist.getValue(curr)
-
-            for (next in graph[curr].orEmpty()) {
+        queue.drain { next ->
+            graph[next]?.forEach { next ->
                 if (next !in dist) {
-                    dist[next] = d + 1
+                    dist[next] = dist.getValue(next) + 1
                     queue.add(next)
                 }
             }
