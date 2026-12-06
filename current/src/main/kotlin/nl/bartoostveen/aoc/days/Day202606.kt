@@ -71,7 +71,7 @@ val day202606 = puzzle {
     val w3 = 56L to 35L
 
     // target to solve world coordinates for
-    val gTarget = lightCoords[2026]!!
+    val (x, y) = lightCoords[2026]!!
 
     // elements in 2x2 matrix
     // grid-space offsets to c1
@@ -94,8 +94,8 @@ val day202606 = puzzle {
     val (c, d, ty) = solveAffineAxis(w1.second, w2.second, w3.second) // solve y coords
 
     // apply calculated transformation formula to target
-    val finalX = a * gTarget.x + b * gTarget.y + tx
-    val finalY = c * gTarget.x + d * gTarget.y + ty
+    val finalX = a * x + b * y + tx
+    val finalY = c * x + d * y + ty
 
     partTwo = "$finalX,$finalY"
 }
