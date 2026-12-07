@@ -190,12 +190,6 @@ val day202607 = puzzle {
         }
     }
 
-    for (row in rows) {
-        if (row.lastOrNull { it == 11310.0 } != null) {
-            row.toList().toString().copyToClipboard()
-        }
-    }
-
     val shovelPos = result["SHOVEL"]!!
     val xPos = result["X"]!!
 
