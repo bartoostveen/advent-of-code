@@ -46,7 +46,7 @@ $ gradle run --args="<year> <day>"
 - [x] Day 05
 - [x] Day 06
 - [x] Day 07
-- [ ] Day 08
+- [x] Day 08
 - [ ] Day 09
 - [ ] Day 10
 - [ ] Day 11

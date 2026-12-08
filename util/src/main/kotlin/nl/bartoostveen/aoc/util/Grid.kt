@@ -95,6 +95,26 @@ fun <T> List<T>.toGrid(
     width = width,
     height = height
 )
+
+fun Iterable<Vec2i>.maxX() = maxOfOrNull { it.x } ?: -1
+fun Iterable<Vec2i>.maxY() = maxOfOrNull { it.y } ?: -1
+
+fun <T> Iterable<Vec2i>.toPointGrid(
+    default: T,
+    width: Int = maxX() + 1,
+    height: Int = maxY() + 1,
+    value: (Vec2i) -> T
+): MutableGrid<T> {
+    val grid = MutableGrid(MutableList(width * height) { default }, width, height)
+    forEach { if (it in grid) grid[it] = value(it) }
+    return grid
+}
+
+fun Iterable<Vec2i>.toPointGrid(
+    width: Int = maxX() + 1,
+    height: Int = maxY() + 1
+): MutableGrid<Boolean> = toPointGrid(false, width, height) { true }
+
 fun List<String>.toGrid() = toGrid { it }
 
 fun Grid<Boolean>.countCornerSquares(allowRotation: Boolean = false): Long {
