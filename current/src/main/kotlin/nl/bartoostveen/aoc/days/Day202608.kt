@@ -1,15 +1,14 @@
 package nl.bartoostveen.aoc.days
 
-import nl.bartoostveen.aoc.util.*
+import nl.bartoostveen.aoc.util.puzzle
 
 val day202608 = puzzle {
-    val params = lines.map { it.split(": ") }
-    val seed = params[0][1]
-    val start = params[1][1].toLong()
-    val length = params[2][1].toInt()
+    val params = lines.map { it.split(": ")[1] }
+    val (seed, startS, lengthS) = params
+    val start = startS.toLong()
+    val length = lengthS.toInt()
 
-    fun len(n: Long) =
-        seed.length + n * (n + 1) / 2
+    fun len(n: Long) = seed.length + n * (n + 1) / 2
 
     fun charAt(position: Long): Char {
         var index = position
@@ -28,10 +27,8 @@ val day202608 = puzzle {
         return seed[index.toInt() - 1]
     }
 
-    fun password(partTwo: Boolean) = (0..<length)
-        .map { charAt(start + (if (partTwo) 100_000_000_000_000L else 0L) + it) }
-        .joinToString("")
+    fun password(start: Long) = (0..<length).map { charAt(start + it) }.joinToString("")
 
-    partOne = password(false)
-    partTwo = password(true)
+    partOne = password(start)
+    partTwo = password(start + 100_000_000_000_000L)
 }
